@@ -9,69 +9,48 @@
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ee,#0e1d17);--card:light-dark(#fff,#16291f);--ink:light-dark(#1b2a22,#eef2ea);--mute:light-dark(#5d6a62,#a9b6ad);--line:light-dark(#e4ded4,#2a4236);--fir:light-dark(#1d4a37,#123226);--red:light-dark(#c62f3b,#e5525c);--gold:#e3b045;--soft:light-dark(#f1ece4,#1c3328)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
 h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;font-weight:600;line-height:1.1;margin:0}
 button{font:inherit;color:inherit;cursor:pointer}
 button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-</style>
-</head>
-<body>
 
-<style>
 #snow{position:fixed;inset:0;pointer-events:none;z-index:5}
 header{background:var(--fir);color:#f4f1ea;padding:18px 16px 0;position:relative}
 .hin{max-width:720px;margin:0 auto}
-.top{display:flex;align-items:center;gap:12px}
+.top{display:flex;align-items:center;gap:10px}
 .top h1{font-size:clamp(24px,5vw,34px);flex:1}
 .top small{display:block;font:600 14px Nunito,sans-serif;opacity:.75;margin-top:4px}
 .ib{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);background:transparent;display:grid;place-items:center;color:#f4f1ea;flex:none;z-index:6}
 .ib[aria-pressed=false]{opacity:.55}
 .ib svg{width:22px;height:22px}
+#evalBtn{width:auto;border-radius:22px;padding:0 14px;font-weight:700;font-size:14px;display:none;gap:6px;grid-auto-flow:column}
+#evalBtn svg{width:18px;height:18px}
+@media(max-width:520px){#evalBtn{width:44px;padding:0}#evalBtn span{display:none}}
 .prog{margin:22px 0 0;padding-bottom:34px}
-.plab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;opacity:.85;margin-bottom:30px}
+.plab{display:flex;justify-content:space-between;font-size:14px;font-weight:600;opacity:.85;margin-bottom:30px;min-height:22px}
 .track{height:16px;border-radius:99px;background:rgba(255,255,255,.14);position:relative}
 .fill{height:100%;border-radius:99px;background:repeating-linear-gradient(-45deg,#d23a45 0 9px,#fbf7f2 9px 18px);background-size:25.5px 25.5px;box-shadow:inset 0 -3px 0 rgba(0,0,0,.12);transition:width .45s ease;animation:cane 2.4s linear infinite;min-width:16px}
 @keyframes cane{to{background-position:25.5px 0}}
 .sled{position:absolute;top:-24px;width:40px;height:26px;transform:translateX(-50%);transition:left .45s ease;color:#f4f1ea}
 .wave{display:block;width:100%;height:22px;position:absolute;left:0;bottom:-1px;color:var(--bg)}
-</style>
-<canvas id="snow" aria-hidden="true"></canvas>
-<header>
-  <div class="hin">
-    <div class="top">
-      <h1>Weihnachtswichtel<small>Testbogen nach der Partie</small></h1>
-      <button class="ib" id="snowBtn" type="button" aria-pressed="true" aria-label="Schneefall ein- oder ausschalten" title="Schnee an/aus">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2l3.4-1-1-3.4M20.4 13.8l-3.4 1 1 3.4M6 17.6l1-3.4-3.4-1M18 6.4l-1 3.4 3.4 1"/></svg>
-      </button>
-    </div>
-    <div class="prog" id="prog">
-      <div class="plab"><span id="sec">Willkommen</span><span id="cnt"></span></div>
-      <div class="track"><div class="fill" id="fill" style="width:0"></div>
-        <svg class="sled" id="sled" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="left:0"><path d="M6 6h8l3 9h13l4-6"/><path d="M3 21h28c3 0 5-2 5-4"/><path d="M12 15v6M26 15v6"/><rect x="18" y="4" width="8" height="7" rx="1" fill="#c62f3b" stroke="none"/><path d="M22 4v7" stroke="#e3b045"/></svg>
-      </div>
-    </div>
-  </div>
-  <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 22V12c30-10 50 4 80-2s40-12 70-4 50 10 80 2 45-12 75-4 55 8 95-2v20z"/></svg>
-</header>
 
-<style>
 main{max-width:720px;margin:0 auto;padding:22px 16px 48px;position:relative;z-index:1}
-.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,38px);box-shadow:0 10px 30px -18px rgba(20,40,30,.35)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:clamp(22px,5vw,36px);box-shadow:0 10px 30px -18px rgba(20,40,30,.35);display:flex;flex-direction:column}
+.card.fix{min-height:var(--ch,600px)}
+.qb{flex:1}
 .kick{font-size:14px;font-weight:700;color:var(--red);margin-bottom:10px}
-.q{font-size:clamp(24px,5.2vw,32px);margin-bottom:8px}
-.hint{color:var(--mute);margin:0 0 20px;font-size:15px}
-label.f{display:block;font-weight:700;font-size:15px;margin:18px 0 6px}
+.q{font-size:clamp(23px,5vw,30px);margin-bottom:8px}
+.hint{color:var(--mute);margin:0 0 18px;font-size:15px;min-height:1.5em}
+label.f{display:block;font-weight:700;font-size:15px;margin:16px 0 6px}
 input,textarea{font:inherit;font-size:17px;width:100%;padding:13px 15px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
-textarea{min-height:130px;resize:vertical}
+textarea{height:150px;resize:none}
 .nums{display:flex;align-items:center;gap:10px;max-width:300px}
 .nums input{text-align:center;font-size:26px;font-weight:700;font-family:Fredoka,sans-serif}
-.nums .u{color:var(--mute);font-weight:600}
 .step{width:52px;height:52px;border-radius:50%;border:1.5px solid var(--line);background:var(--soft);font-size:24px;font-weight:700;flex:none}
 .chips{display:flex;flex-wrap:wrap;gap:10px}
-.chip{min-height:48px;padding:10px 20px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
+.chip{min-height:48px;padding:10px 18px;border-radius:99px;border:1.5px solid var(--line);background:var(--soft);font-weight:700;display:inline-flex;align-items:center;gap:8px;transition:transform .15s}
 .chip svg{width:22px;height:22px}
 .chip[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 .chip:active{transform:scale(.96)}
@@ -86,91 +65,148 @@ textarea{min-height:130px;resize:vertical}
 .g.pick svg{animation:hop .4s ease}
 @keyframes hop{40%{transform:translateY(-8px) rotate(-6deg)}}
 .g span{font-size:13px;font-weight:700}
-.rl{min-height:26px;font-family:Fredoka,sans-serif;font-size:20px;color:var(--red);margin-top:14px}
-.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:28px}
+.rl{min-height:30px;font-family:Fredoka,sans-serif;font-size:20px;color:var(--red);margin-top:12px}
+.nmsg{min-height:22px;font-size:14px;font-weight:700;color:var(--red);margin-top:12px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:6px}
 .btn{min-height:50px;padding:12px 26px;border-radius:99px;border:0;background:var(--fir);color:#fff;font-weight:700;display:inline-flex;align-items:center;gap:8px}
 .btn.red{background:var(--red)}
 .btn.ghost{background:transparent;color:var(--mute);padding-inline:8px}
+.btn.wait{opacity:.45}
 .btn:disabled{opacity:.45;cursor:default}
 .btn svg{width:18px;height:18px}
+.skip{display:flex;justify-content:flex-end;margin-top:10px;min-height:32px}
+.link{background:none;border:0;padding:4px 0;color:var(--mute);text-decoration:underline;font-size:15px}
 .msg{font-size:15px;color:var(--mute);margin-top:14px}
 .msg.err{color:var(--red);font-weight:700}
 .hero{display:grid;place-items:center;margin:4px 0 18px}
 .hero svg{width:150px;height:auto}
+.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px;gap:4px;margin-bottom:6px}
+.seg button{flex:1;border:0;background:none;border-radius:99px;min-height:42px;font-weight:700;color:var(--mute)}
+.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
 .sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:18px 0}
 .sum div{background:var(--soft);border-radius:14px;padding:12px 14px}
 .sum b{display:block;font:600 26px Fredoka,sans-serif}
 .sum span{font-size:14px;color:var(--mute)}
-.seg{display:flex;background:var(--soft);border-radius:99px;padding:4px;gap:4px;margin-bottom:6px}
-.seg button{flex:1;border:0;background:none;border-radius:99px;min-height:42px;font-weight:700;color:var(--mute)}
-.seg button[aria-pressed=true]{background:var(--card);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.12)}
-.link{background:none;border:0;padding:0;color:var(--mute);text-decoration:underline;font-size:15px;min-height:44px}
 .foot{text-align:center;color:var(--mute);font-size:13px;margin-top:22px}
+
+#ev{display:none;max-width:860px;margin:0 auto;padding:22px 16px 60px;position:relative;z-index:1}
+#ev h2{font-size:30px;margin-bottom:6px}
+.blk{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;margin-top:16px}
+.blk h3{font-size:20px;margin-bottom:12px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(80px,34%) 60px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:15px}
+.row:first-of-type{border-top:0}
+.bar{height:12px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar i{display:block;height:100%;background:repeating-linear-gradient(-45deg,#d23a45 0 7px,#fbf7f2 7px 14px)}
+.row b{font-family:Fredoka,sans-serif;text-align:right}
+.row small{display:block;color:var(--mute);font-size:12px}
+.dist{font-size:15px;padding:8px 0;border-top:1px solid var(--line)}
+.oq{margin:14px 0 4px;font-weight:700}
+.oa{margin:6px 0 0;padding:8px 12px;background:var(--soft);border-radius:12px;font-size:15px;white-space:pre-wrap}
+.oa em{font-style:normal;font-weight:700;color:var(--red)}
+.evbar{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
 </style>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas>
+<header>
+  <div class="hin">
+    <div class="top">
+      <h1>Weihnachtswichtel<small>Testbogen nach der Partie</small></h1>
+      <button class="ib" id="evalBtn" type="button" aria-label="Auswertung"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 20V11M12 20V5M19 20v-6"/></svg><span>Auswertung</span></button>
+      <button class="ib" id="snowBtn" type="button" aria-pressed="true" aria-label="Schneefall ein- oder ausschalten" title="Schnee an/aus">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7"/><path d="M9.5 3.5L12 6l2.5-2.5M9.5 20.5L12 18l2.5 2.5M3.6 10.2l3.4-1-1-3.4M20.4 13.8l-3.4 1 1 3.4M6 17.6l1-3.4-3.4-1M18 6.4l-1 3.4 3.4 1"/></svg>
+      </button>
+    </div>
+    <div class="prog" id="prog">
+      <div class="plab"><span id="sec">Willkommen</span><span id="cnt"></span></div>
+      <div class="track"><div class="fill" id="fill" style="width:0"></div>
+        <svg class="sled" id="sled" viewBox="0 0 40 26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="left:0"><path d="M6 6h8l3 9h13l4-6"/><path d="M3 21h28c3 0 5-2 5-4"/><path d="M12 15v6M26 15v6"/><rect x="18" y="4" width="8" height="7" rx="1" fill="#c62f3b" stroke="none"/><path d="M22 4v7" stroke="#e3b045"/></svg>
+      </div>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 400 22" preserveAspectRatio="none" aria-hidden="true"><path fill="currentColor" d="M0 22V12c30-10 50 4 80-2s40-12 70-4 50 10 80 2 45-12 75-4 55 8 95-2v20z"/></svg>
+</header>
+
 <main>
   <div class="card" id="card" aria-live="polite"></div>
-  <p class="foot" id="foot">Deine Antworten werden beim Durchklicken auf diesem Gerät zwischengespeichert und erst beim Abschicken übertragen.</p>
+  <p class="foot">Deine Antworten werden beim Durchklicken auf diesem Gerät zwischengespeichert und erst beim Abschicken übertragen.</p>
 </main>
 
+<section id="ev" aria-label="Auswertung">
+  <h2>Auswertung</h2>
+  <p class="hint" id="evInfo">Wird geladen …</p>
+  <div class="evbar"><button class="btn" id="csvBtn" type="button">CSV herunterladen</button><button class="btn ghost" id="reBtn" type="button">Aktualisieren</button><button class="btn ghost" id="backBtn" type="button">Zurück zum Bogen</button></div>
+  <div id="evBody"></div>
+</section>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
 <script>
 {
+/* Supabase: diese zwei Zeilen ausfüllen */
+const SUPABASE_URL="https://ayshozixrlxojpcaapgq.supabase.co";
+const SUPABASE_KEY="sb_publishable_5FVWTzW8kX7Iq76hrt_wJQ_dPv7HULr";
+
 const RL=["gar nicht","eher nicht","geht so","eher ja","total"];
 const W=["Rudelf","Elfraim","Elfizient","Zwelf","Schnelfi","Elfektiv","Stelf","Gandelf"];
 const S0="Zur Partie",S1="Teil 1 · Das Spiel",S2="Teil 2 · Dein Wichtel";
-const R=(id,s,q)=>({id,s,t:"rate",q});
-const T=(id,s,q)=>({id,s,t:"text",q});
+const solo=a=>a.anzahl==="1", group=a=>a.anzahl!=="1";
+const R=(id,s,q,x)=>({id,s,t:"rate",q,...x});
+const T=(id,s,q,x)=>({id,s,t:"text",q,...x});
 const steps=[
  {id:"start",t:"start"},
- {id:"datum",s:S0,t:"date",q:"An welchem Tag habt ihr gespielt?"},
- {id:"alter",s:S0,t:"num",q:"Wie alt bist du?",u:"Jahre",min:3,max:99,d:10},
  {id:"anzahl",s:S0,t:"chips",q:"Wie viele Personen haben mitgespielt?",h:"Dich selbst mitgezählt.",o:["1","2","3","4","5","6","7","8"]},
- {id:"stufe",s:S0,t:"chips",q:"Auf welchem Schwierigkeitsgrad habt ihr gespielt?",o:["leicht","mittel","schwer"]},
+ {id:"runde",s:S0,t:"line",if:group,q:"Wie heißt euer Wichtel-Team?",h:"Alle aus eurer Partie tragen denselben Namen ein. So wissen wir, welche Bögen zur selben Partie gehören.",ph:"z. B. Schneeflocken-Express"},
+ {id:"datum",s:S0,t:"date",q:a=>solo(a)?"An welchem Tag hast du gespielt?":"An welchem Tag habt ihr gespielt?"},
+ {id:"alter",s:S0,t:"num",q:"Wie alt bist du?",u:"Jahre",min:3,max:99,d:10},
+ {id:"stufe",s:S0,t:"chips",q:a=>solo(a)?"Auf welchem Schwierigkeitsgrad hast du gespielt?":"Auf welchem Schwierigkeitsgrad habt ihr gespielt?",o:["leicht","mittel","schwer"]},
  {id:"ergebnis",s:S0,t:"chips",q:"Wie ist die Partie ausgegangen?",o:["gewonnen","verloren"]},
- {id:"fluege",s:S0,t:"num",q:"Wie viele Flüge hat der Schlitten gemacht?",h:"Zählt die Kreuzchen auf der Wertungstafel.",u:"Flüge",min:1,max:30,d:5},
+ {id:"fluege",s:S0,t:"num",q:"Wie viele Flüge hat der Schlitten gemacht?",h:a=>(a.ergebnis==="verloren"?"Bis zum Spielende. ":"")+(solo(a)?"Zähl":"Zählt")+" die Kreuzchen auf der Wertungstafel.",u:"Flüge",min:1,max:30,d:5},
  {id:"dauer",s:S0,t:"num",q:"Wie lange hat die Partie ungefähr gedauert?",h:"Ohne das Erklären der Regeln.",u:"Minuten",min:5,max:300,st:5,d:60},
  {id:"erstes",s:S0,t:"chips",q:"War das deine erste Partie Weihnachtswichtel?",o:["ja","nein"]},
  R("spass",S1,"Hat dir das Spiel Spaß gemacht?"),
  R("regeln",S1,"Waren die Regeln leicht zu verstehen?"),
- R("planung",S1,"Hat dir das gemeinsame Planen vor jedem Flug Spaß gemacht?"),
- R("team",S1,"Hast du dich als Teil des Teams gefühlt?"),
- R("mitentscheiden",S1,"Konntest du beim Planen mitreden und mitentscheiden?"),
- R("reihe",S1,"Kamst du oft genug an die Reihe?"),
+ R("planung",S1,a=>solo(a)?"Hat dir das Planen vor jedem Flug Spaß gemacht?":"Hat dir das gemeinsame Planen vor jedem Flug Spaß gemacht?"),
+ R("team",S1,"Hast du dich als Teil des Teams gefühlt?",{if:group}),
+ R("mitentscheiden",S1,"Konntest du beim Planen mitreden und mitentscheiden?",{if:group}),
+ R("reihe",S1,"Kamst du oft genug an die Reihe?",{if:group}),
  {id:"dauerok",s:S1,t:"chips",q:"Wie fandest du die Spieldauer?",o:["zu kurz","genau richtig","zu lang"]},
  R("ereignisse",S1,"Fandest du die Ereigniskarten fair?"),
- R("boeen",S1,"Haben die Sturmböen das Spiel spannender gemacht?"),
+ R("boeen",S1,"Haben die Sturmböen das Spiel spannender gemacht?",{h:"Kam keine Böe, überspring die Frage."}),
  R("knapp",S1,"War es am Ende spannend, ob die Geschenke reichen?"),
  R("nochmal",S1,"Möchtest du das Spiel nochmal spielen?"),
  T("o_schoen",S1,"Was war dein schönster Moment im Spiel?"),
  T("o_langweilig",S1,"Gab es Momente, in denen du dich gelangweilt oder geärgert hast?"),
- T("o_unklar",S1,"Welche Regel war unklar, oder wo musstet ihr nachlesen?"),
- T("o_eigeneRegel",S1,"Habt ihr unterwegs eine Regel anders gespielt oder neu erfunden?"),
- T("o_bestimmt",S1,"Hatte eine Person beim Planen zu viel zu sagen? Wenn ja, wann?"),
+ T("o_unklar",S1,a=>solo(a)?"Welche Regel war unklar, oder wo musstest du nachlesen?":"Welche Regel war unklar, oder wo musstet ihr nachlesen?"),
+ T("o_eigeneRegel",S1,a=>solo(a)?"Hast du unterwegs eine Regel anders gespielt oder neu erfunden?":"Habt ihr unterwegs eine Regel anders gespielt oder neu erfunden?"),
+ T("o_bestimmt",S1,"Hatte eine Person beim Planen zu viel zu sagen? Wenn ja, wann?",{if:group}),
  T("o_aendern",S1,"Wenn du eine Sache am Spiel ändern dürftest: Was wäre das?"),
  {id:"wann",s:S1,t:"chips",multi:1,q:"Wann würdest du das Spiel gern spielen?",h:"Mehrere Antworten möglich.",o:["im Advent","an den Feiertagen","beim Warten auf die Bescherung","eigentlich nie"]},
  {id:"wichtel",s:S2,t:"chips",hat:1,q:"Welchen Wichtel hast du gespielt?",o:W},
- {id:"nutzung",s:S2,t:"chips",q:"Wie oft hast du die Fähigkeit deines Wichtels eingesetzt?",h:"Ungefähr reicht.",o:["nie","1–2 Mal","3–5 Mal","öfter"]},
+ {id:"nutzung",s:S2,t:"chips",q:"Wie oft kam die Fähigkeit deines Wichtels zum Einsatz?",h:"Ungefähr reicht.",o:["nie","1–2 Mal","3–5 Mal","öfter"]},
  R("w_verstehen",S2,"War die Fähigkeit leicht zu verstehen?"),
- R("w_wichtig",S2,"Hattest du das Gefühl, dass dein Wichtel dem Team hilft?"),
+ R("w_wichtig",S2,"Hattest du das Gefühl, dass dein Wichtel dem Team hilft?",{if:group}),
  R("w_passt",S2,"Passt die Fähigkeit zum Namen und Charakter deines Wichtels?"),
  R("w_figur",S2,"Mochtest du deinen Wichtel als Figur?"),
  {id:"w_geschenke",s:S2,t:"chips",q:"Wie viele Geschenke konnte dein Wichtel halten?",o:["zu wenige","genau richtig","zu viele"]},
  {id:"staerke",s:S2,t:"chips",q:"Wie stark war die Fähigkeit deines Wichtels?",o:["viel zu schwach","etwas zu schwach","genau richtig","etwas zu stark","viel zu stark"]},
- T("w_nuetzlich",S2,"In welchem Moment war dein Wichtel richtig nützlich?"),
- T("w_vergessen",S2,"Hast du die Fähigkeit mal vergessen, oder hat sie nichts gebracht? Wann?"),
+ T("w_nuetzlich",S2,"In welchem Moment war dein Wichtel richtig nützlich?",{if:a=>a.nutzung!=="nie"}),
+ T("w_vergessen",S2,a=>a.nutzung==="nie"?"Woran lag es, dass die Fähigkeit nie zum Einsatz kam?":"Hast du die Fähigkeit mal vergessen, oder hat sie nichts gebracht? Wann?"),
  T("w_lieber",S2,"Welchen anderen Wichtel hättest du lieber gespielt, und warum?"),
  T("w_idee",S2,"Was sollte dein Wichtel zusätzlich oder stattdessen können?"),
  {id:"send",t:"send"},{id:"done",t:"done"}
 ];
-const NQ=steps.length-3;
+const isQ=s=>!!s.s;
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0")};
-const KEY="ww-testbogen-v1";
+const val=(x,a)=>typeof x==="function"?x(a):x;
+const has=v=>v!==undefined&&v!==null&&v!==""&&!(Array.isArray(v)&&!v.length);
+const KEY="ww-testbogen-v2";
 let st={i:0,a:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&s.a)st=s}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
+const vis=s=>!s.if||s.if(st.a);
+const visQ=()=>steps.filter(s=>isQ(s)&&vis(s));
 
 const ARR='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10h12M11 5l5 5-5 5"/></svg>';
 const ARL='<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10H4M9 5l-5 5 5 5"/></svg>';
@@ -178,18 +214,28 @@ const HAT='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-wid
 const GIFT='<svg viewBox="0 0 48 48" stroke-width="2.2" stroke-linejoin="round"><rect class="bx" x="8" y="21" width="32" height="21" rx="3"/><rect class="ld" x="5" y="14" width="38" height="8" rx="2.5"/><path class="rb" d="M21 14h6v28h-6z"/><path class="rb" d="M24 14c-2-6-10-9-11-4-.6 3 4 4 11 4zM24 14c2-6 10-9 11-4 .6 3-4 4-11 4z"/></svg>';
 const HERO='<svg viewBox="0 0 160 120" stroke-linejoin="round" stroke-width="3"><rect x="14" y="58" width="62" height="52" rx="5" fill="#c62f3b"/><rect x="10" y="46" width="70" height="14" rx="4" fill="#d9434e"/><rect x="39" y="46" width="12" height="64" fill="#e3b045"/><path d="M45 46c-4-12-20-16-21-7-1 6 9 7 21 7zM45 46c4-12 20-16 21-7 1 6-9 7-21 7z" fill="#e3b045"/><rect x="88" y="74" width="56" height="36" rx="5" fill="#1d4a37"/><rect x="84" y="64" width="64" height="12" rx="4" fill="#2a6049"/><rect x="110" y="64" width="12" height="46" fill="#f4f1ea"/><path d="M116 64c-3-9-15-12-16-5 0 5 7 5 16 5zM116 64c3-9 15-12 16-5 0 5-7 5-16 5z" fill="#f4f1ea"/><path d="M128 20l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z" fill="#e3b045" stroke="none"/></svg>';
 
+/* Supabase */
+const configured=!SUPABASE_URL.includes("DEIN-PROJEKT")&&!SUPABASE_KEY.startsWith("DEIN_");
+const sb=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
+let session=null,authMode="login",isAdmin=false;
+const setSession=s=>{session=s;if(s){st.a.name=(s.user.user_metadata&&s.user.user_metadata.vorname)||st.a.name||"";save()}};
+async function checkAdmin(){
+  isAdmin=false;
+  if(sb&&session){try{const {data,error}=await sb.rpc("ist_admin");isAdmin=!error&&data===true}catch(e){}}
+  $("#evalBtn").style.display=isAdmin?"grid":"none";
+}
+
 function progress(){
-  const s=steps[st.i];
-  const n=Math.max(0,Math.min(st.i,NQ+1));
-  const pct=s.t==="done"?100:Math.round(n/(NQ+1)*100);
+  const s=steps[st.i],vq=visQ(),n=vq.indexOf(s);
+  const pct=s.t==="done"?100:s.t==="send"?100*vq.length/(vq.length+1):n<0?0:Math.round((n)/(vq.length+1)*100);
   $("#fill").style.width=pct+"%";
   $("#sled").style.left="calc("+pct+"% - "+(pct/100*16-8)+"px)";
   $("#sec").textContent=s.t==="start"?"Anmelden":s.t==="send"?"Fast geschafft":s.t==="done"?"Fertig":s.s;
-  $("#cnt").textContent=(s.t==="start"||s.t==="done")?"":(s.t==="send"?NQ+" / "+NQ:st.i+" / "+NQ);
+  $("#cnt").textContent=isQ(s)?(n+1)+" / "+vq.length:"";
 }
 
 function body(s){
-  const v=st.a[s.id];
+  const a=st.a,v=a[s.id];
   if(s.t==="start"){
     const top=`<div class="hero">${HERO}</div>`;
     if(!sb)return top+`<h2 class="q">Fast startklar</h2><p class="hint">Trag unten im Skript dieser Datei deine Supabase-Adresse und deinen Publishable Key ein, dann funktioniert die Anmeldung.</p>`;
@@ -201,86 +247,89 @@ function body(s){
      <label class="f" for="pw">Passwort</label><input id="pw" type="password" autocomplete="${su?"new-password":"current-password"}" minlength="6" required>
      <p class="msg" id="am">${su?"Mindestens 6 Zeichen.":""}</p>
      <div class="nav"><span></span><button class="btn red" id="ab" type="submit">${su?"Konto anlegen":"Anmelden"} ${ARR}</button></div></form>`}
-    return top+`<h2 class="q">Hallo ${esc(st.a.name||"Wichtel")}!</h2>
-     <p class="hint">Jede Person füllt einen eigenen Bogen aus, am besten direkt nach dem Spiel. Bei Kindern darf gern ein Erwachsener vorlesen und mitklicken.</p>
-     <label class="f" for="runde">Wie heißt euer Wichtel-Team?</label><input id="runde" placeholder="z. B. Schneeflocken-Express" value="${esc(st.a.runde)}">
-     <p class="msg">Alle aus eurer Partie tragen denselben Namen ein. So wissen wir, welche Bögen zur selben Partie gehören.</p>
-     <div class="nav"><button class="link" id="out" type="button">Abmelden</button><button class="btn red" id="go" type="button">Los geht's ${ARR}</button></div>`;
+    return top+`<h2 class="q">Hallo ${esc(a.name||"Wichtel")}!</h2>
+     <p class="hint">Danke fürs Testen! Jede Person füllt einen eigenen Bogen aus, am besten direkt nach dem Spiel. Bei Kindern darf gern ein Erwachsener vorlesen und mitklicken.</p>
+     <div class="nav" style="margin-top:22px"><button class="link" id="out" type="button">Abmelden</button><button class="btn red" id="go" type="button">Los geht's ${ARR}</button></div>`;
   }
   if(s.t==="send"){
-    const r=steps.filter(x=>x.t==="rate"),done=r.filter(x=>st.a[x.id]).length,open=steps.filter(x=>x.t==="text"&&(st.a[x.id]||"").trim()).length;
-    const avg=done?(r.reduce((t,x)=>t+(st.a[x.id]||0),0)/done).toFixed(1).replace(".",","):"–";
-    return `<div class="kick">Fast geschafft, ${esc(st.a.name)}</div><h2 class="q">Bogen abschicken?</h2>
+    const vq=visQ(),r=vq.filter(x=>x.t==="rate"),done=r.filter(x=>a[x.id]).length,open=vq.filter(x=>x.t==="text"&&(a[x.id]||"").trim()).length;
+    const avg=done?(r.reduce((t,x)=>t+(a[x.id]||0),0)/done).toFixed(1).replace(".",","):"–";
+    return `<div class="qb"><div class="kick">Fast geschafft, ${esc(a.name)}</div><h2 class="q">Bogen abschicken?</h2>
     <div class="sum"><div><b>${done}/${r.length}</b><span>Fragen bewertet</span></div><div><b>${avg}</b><span>Geschenke im Schnitt</span></div><div><b>${open}</b><span>Freitext-Antworten</span></div></div>
-    <p class="msg" id="sendMsg">Du kannst mit „Zurück“ noch alles ändern.</p>
-    <div class="nav"><button class="btn ghost" id="back" type="button">${ARL} Zurück</button><button class="btn red" id="sendBtn" type="button">Abschicken ${ARR}</button></div>`;
+    <p class="msg" id="sendMsg">Du kannst mit „Zurück“ noch alles ändern.</p></div>
+    <div class="nav"><button class="btn ghost" id="back" type="button">${ARL} Zurück</button><button class="btn red" id="sendBtn" type="button">Abschicken ${ARR}</button></div><div class="skip"></div>`;
   }
-  if(s.t==="done")return `<div class="hero">${HERO}</div><h2 class="q" style="text-align:center">Danke, ${esc(st.a.name)}!</h2>
+  if(s.t==="done")return `<div class="hero">${HERO}</div><h2 class="q" style="text-align:center">Danke, ${esc(a.name)}!</h2>
    <p class="hint" style="text-align:center">Dein Bogen ist angekommen. Die Wichtel machen sich gleich an die Auswertung.</p>
    <div class="nav" style="justify-content:center"><button class="btn" id="again" type="button">Neuen Bogen ausfüllen</button></div>`;
-  let h=`<div class="kick">${esc(s.s)}</div><h2 class="q">${esc(s.q)}</h2><p class="hint">${s.h||(s.t==="rate"?"Vergib 1 bis 5 Geschenke.":s.t==="text"?"Kannst du auch überspringen.":"")}</p>`;
-  if(s.t==="rate")h+=`<div class="gifts" role="radiogroup" aria-label="${esc(s.q)}">${RL.map((l,k)=>`<button type="button" class="g${v>k?" on":""}" role="radio" aria-checked="${v===k+1}" aria-label="${k+1} – ${l}" data-v="${k+1}">${GIFT}<span>${k+1}</span></button>`).join("")}</div><div class="rl" id="rl">${v?esc(RL[v-1]):""}</div>`;
+  const q=val(s.q,a),hint=val(s.h,a)||(s.t==="rate"?"Vergib 1 bis 5 Geschenke.":s.t==="text"?"Schreib so viel oder so wenig, wie du magst.":"");
+  let h=`<div class="qb"><div class="kick">${esc(s.s)}</div><h2 class="q">${esc(q)}</h2><p class="hint">${esc(hint)}</p>`;
+  if(s.t==="rate")h+=`<div class="gifts" role="radiogroup" aria-label="${esc(q)}">${RL.map((l,k)=>`<button type="button" class="g${v>k?" on":""}" role="radio" aria-checked="${v===k+1}" aria-label="${k+1} – ${l}" data-v="${k+1}">${GIFT}<span>${k+1}</span></button>`).join("")}</div><div class="rl" id="rl">${v?esc(RL[v-1]):""}</div>`;
   if(s.t==="chips")h+=`<div class="chips">${s.o.map(o=>{const on=s.multi?(v||[]).includes(o):v===o;return `<button type="button" class="chip" aria-pressed="${on}" data-v="${esc(o)}">${s.hat?HAT:""}${esc(o)}</button>`}).join("")}</div>`;
-  if(s.t==="num")h+=`<div class="nums"><button type="button" class="step" data-d="-1" aria-label="weniger">−</button><input id="inp" type="number" inputmode="numeric" min="${s.min}" max="${s.max}" value="${v??""}" placeholder="${s.d}" aria-label="${esc(s.q)}"><button type="button" class="step" data-d="1" aria-label="mehr">+</button></div><p class="msg">${esc(s.u)}</p>`;
-  if(s.t==="date")h+=`<input id="inp" type="date" value="${esc(v||today())}" style="max-width:260px" aria-label="${esc(s.q)}">`;
-  if(s.t==="text")h+=`<textarea id="inp" aria-label="${esc(s.q)}">${esc(v)}</textarea>`;
-  const has=v!==undefined&&v!==""&&!(Array.isArray(v)&&!v.length);
-  h+=`<div class="nav"><button class="btn ghost" id="back" type="button">${ARL} Zurück</button><button class="btn" id="next" type="button">${has||s.t==="date"?"Weiter":"Überspringen"} ${ARR}</button></div>`;
+  if(s.t==="num")h+=`<div class="nums"><button type="button" class="step" data-d="-1" aria-label="weniger">−</button><input id="inp" type="number" inputmode="numeric" min="${s.min}" max="${s.max}" value="${v??""}" placeholder="${s.d}" aria-label="${esc(q)}"><button type="button" class="step" data-d="1" aria-label="mehr">+</button></div><p class="msg">${esc(s.u)}</p>`;
+  if(s.t==="date")h+=`<input id="inp" type="date" value="${esc(v||today())}" style="max-width:260px" aria-label="${esc(q)}">`;
+  if(s.t==="line")h+=`<input id="inp" maxlength="100" placeholder="${esc(s.ph||"")}" value="${esc(v)}" aria-label="${esc(q)}">`;
+  if(s.t==="text")h+=`<textarea id="inp" maxlength="2000" aria-label="${esc(q)}">${esc(v)}</textarea>`;
+  h+=`</div><div class="nmsg" id="nmsg"></div>
+  <div class="nav"><button class="btn ghost" id="back" type="button">${ARL} Zurück</button><button class="btn" id="next" type="button">Weiter ${ARR}</button></div>
+  <div class="skip"><button class="link" id="skip" type="button">Frage überspringen</button></div>`;
   return h;
 }
 
 let timer;
-function go(d){clearTimeout(timer);st.i=Math.max(0,Math.min(steps.length-1,st.i+d));save();render(true)}
+function go(d){
+  clearTimeout(timer);
+  let j=st.i;
+  do{j+=d}while(j>0&&j<steps.length-1&&!vis(steps[j]));
+  st.i=Math.max(0,Math.min(steps.length-1,j));save();render(true);
+}
 function render(focus){
-  const s=steps[st.i];
-  const c=$("#card");
+  const s=steps[st.i],c=$("#card");
+  c.classList.toggle("fix",isQ(s)||s.t==="send");
+  if(s.t==="date"&&!st.a.datum){st.a.datum=today();save()}
   c.innerHTML=body(s);
   progress();
   window.scrollTo({top:0});
-  const inp=$("#inp"),nb=$("#next");
-  const setNext=()=>{if(nb){const v=st.a[s.id];nb.firstChild.textContent=(v!==undefined&&v!==""&&!(Array.isArray(v)&&!v.length))?"Weiter ":"Überspringen "}};
+  const inp=$("#inp"),nb=$("#next"),sk=$("#skip"),nm=$("#nmsg");
+  const answered=()=>has(st.a[s.id]);
+  const upd=()=>{if(!nb)return;const ok=answered();nb.classList.toggle("wait",!ok);if(sk)sk.style.visibility=ok?"hidden":"visible";if(ok&&nm)nm.textContent=""};
+  upd();
   $("#back")?.addEventListener("click",()=>go(-1));
-  nb?.addEventListener("click",()=>{if(s.t==="date")st.a.datum=inp.value||today();go(1)});
+  nb?.addEventListener("click",()=>{if(answered())go(1);else nm.textContent=s.t==="text"||s.t==="line"?"Schreib etwas – oder überspring die Frage.":"Wähl erst eine Antwort – oder überspring die Frage."});
+  sk?.addEventListener("click",()=>{delete st.a[s.id];save();go(1)});
   if(s.t==="start"&&sb){
     c.querySelectorAll(".seg button").forEach(b=>b.addEventListener("click",()=>{authMode=b.dataset.m;render(true)}));
     const f=$("#auth");
     if(f){f.addEventListener("submit",doAuth);if(focus&&window.matchMedia("(pointer:fine)").matches)f.querySelector("input").focus({preventScroll:true})}
-    $("#runde")?.addEventListener("input",e=>{st.a.runde=e.target.value.trim();save()});
     $("#go")?.addEventListener("click",()=>go(1));
-    $("#out")?.addEventListener("click",async()=>{await sb.auth.signOut();st={i:0,a:{}};save();render(true)});
+    $("#out")?.addEventListener("click",async()=>{await sb.auth.signOut();st={i:0,a:{}};save();isAdmin=false;$("#evalBtn").style.display="none";render(true)});
   }
   if(s.t==="rate")c.querySelectorAll(".g").forEach(b=>b.addEventListener("click",()=>{
     const v=+b.dataset.v;st.a[s.id]=v;save();
     c.querySelectorAll(".g").forEach((x,k)=>{x.classList.toggle("on",k<v);x.classList.remove("pick");x.setAttribute("aria-checked",k+1===v)});
-    b.classList.add("pick");$("#rl").textContent=RL[v-1];setNext();
+    b.classList.add("pick");$("#rl").textContent=RL[v-1];upd();
     timer=setTimeout(()=>go(1),650);
   }));
   if(s.t==="chips")c.querySelectorAll(".chip").forEach(b=>b.addEventListener("click",()=>{
     const o=b.dataset.v;
-    if(s.multi){let a=(st.a[s.id]||[]).slice();if(o==="eigentlich nie")a=a.includes(o)?[]:[o];else{a=a.filter(x=>x!=="eigentlich nie");a=a.includes(o)?a.filter(x=>x!==o):[...a,o]}st.a[s.id]=a;
-      c.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",a.includes(x.dataset.v)));save();setNext();return}
-    st.a[s.id]=o;save();c.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));setNext();
+    if(s.multi){let l=(st.a[s.id]||[]).slice();const nie="eigentlich nie";if(o===nie)l=l.includes(nie)?[]:[nie];else{l=l.filter(x=>x!==nie);l=l.includes(o)?l.filter(x=>x!==o):[...l,o]}st.a[s.id]=l;
+      c.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",l.includes(x.dataset.v)));save();upd();return}
+    st.a[s.id]=o;save();c.querySelectorAll(".chip").forEach(x=>x.setAttribute("aria-pressed",x===b));upd();
     timer=setTimeout(()=>go(1),420);
   }));
   if(s.t==="num"){
-    const set=n=>{n=Math.max(s.min,Math.min(s.max,n));inp.value=n;st.a[s.id]=n;save();setNext()};
-    c.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>{const cur=inp.value===""?s.d:+inp.value;set(inp.value===""?s.d:cur+(+b.dataset.d)*(s.st||1))}));
-    inp.addEventListener("input",()=>{if(inp.value==="")delete st.a[s.id];else st.a[s.id]=+inp.value;save();setNext()});
-    inp.addEventListener("keydown",e=>{if(e.key==="Enter")go(1)});
+    const set=n=>{n=Math.max(s.min,Math.min(s.max,n));inp.value=n;st.a[s.id]=n;save();upd()};
+    c.querySelectorAll(".step").forEach(b=>b.addEventListener("click",()=>set(inp.value===""?s.d:+inp.value+(+b.dataset.d)*(s.st||1))));
+    inp.addEventListener("input",()=>{if(inp.value==="")delete st.a[s.id];else st.a[s.id]=+inp.value;save();upd()});
+    inp.addEventListener("keydown",e=>{if(e.key==="Enter")nb.click()});
   }
-  if(s.t==="date")inp.addEventListener("change",()=>{st.a.datum=inp.value;save()});
-  if(s.t==="text"){inp.addEventListener("input",()=>{st.a[s.id]=inp.value;save();setNext()});if(focus&&window.matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true})}
+  if(s.t==="date")inp.addEventListener("change",()=>{st.a.datum=inp.value;save();upd()});
+  if(s.t==="line"){inp.addEventListener("input",()=>{const t=inp.value.trim();if(t)st.a[s.id]=t;else delete st.a[s.id];save();upd()});inp.addEventListener("keydown",e=>{if(e.key==="Enter")nb.click()})}
+  if(s.t==="text")inp.addEventListener("input",()=>{if(inp.value.trim())st.a[s.id]=inp.value;else delete st.a[s.id];save();upd()});
+  if((s.t==="text"||s.t==="line")&&focus&&window.matchMedia("(pointer:fine)").matches)inp.focus({preventScroll:true});
   if(s.t==="send")$("#sendBtn").addEventListener("click",send);
-  if(s.t==="done")$("#again").addEventListener("click",()=>{const name=st.a.name,runde=st.a.runde;st={i:0,a:{name,runde}};save();render(true)});
+  if(s.t==="done")$("#again").addEventListener("click",()=>{const name=st.a.name;st={i:0,a:{name}};save();render(true)});
 }
-
-/* Supabase: diese zwei Zeilen ausfüllen */
-const SUPABASE_URL="https://ayshozixrlxojpcaapgq.supabase.co";
-const SUPABASE_KEY="sb_publishable_5FVWTzW8kX7Iq76hrt_wJQ_dPv7HULr";
-const configured=!SUPABASE_URL.includes("DEIN-PROJEKT")&&!SUPABASE_KEY.startsWith("DEIN_");
-const sb=configured&&window.supabase?window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY):null;
-let session=null,authMode="login";
-const setSession=s=>{session=s;if(s){st.a.name=(s.user.user_metadata&&s.user.user_metadata.vorname)||st.a.name||"";save()}};
 
 async function doAuth(e){
   e.preventDefault();
@@ -295,8 +344,8 @@ async function doAuth(e){
       ?await sb.auth.signUp({email:em,password:pw,options:{data:{vorname:vn}}})
       :await sb.auth.signInWithPassword({email:em,password:pw});
     if(r.error){const t=r.error.message||"";return fail(/invalid login/i.test(t)?"E-Mail oder Passwort stimmen nicht.":/already registered/i.test(t)?"Für diese E-Mail gibt es schon ein Konto. Melde dich an.":/confirm/i.test(t)?"Bitte bestätige zuerst deine E-Mail-Adresse.":"Das hat nicht geklappt. Versuch es nochmal.")}
-    if(!r.data.session){authMode="login";render(true);const mm=$("#am");mm.textContent="Fast geschafft: Wir haben dir eine E-Mail geschickt. Bestätige sie und melde dich dann hier an.";return}
-    setSession(r.data.session);render(true);
+    if(!r.data.session){authMode="login";render(true);$("#am").textContent="Fast geschafft: Wir haben dir eine E-Mail geschickt. Bestätige sie und melde dich dann hier an.";return}
+    setSession(r.data.session);render(true);checkAdmin();
   }catch(err){fail("Keine Verbindung. Prüf dein Internet und versuch es nochmal.")}
 }
 
@@ -305,6 +354,7 @@ async function send(){
   const fail=t=>{m.className="msg err";m.textContent=t;b.disabled=false};
   if(!sb||!session)return fail("Du bist nicht mehr angemeldet. Geh ganz an den Anfang zurück und melde dich an – deine Antworten bleiben erhalten.");
   const a={...st.a};if(!a.datum)a.datum=today();
+  for(const s of steps)if(s.id&&isQ(s)&&!vis(s))delete a[s.id];
   const {name,runde,...antworten}=a;
   try{
     const {error}=await sb.from("boegen").insert({name:name||null,runde:runde||null,antworten});
@@ -312,6 +362,53 @@ async function send(){
     st.i=steps.length-1;st.sent=true;save();render(true);
   }catch(e){console.error("Supabase-Fehler",e);const d=[e&&e.code,e&&e.message].filter(Boolean).join(": ");fail("Das hat nicht geklappt. Deine Antworten sind noch da – versuch es gleich nochmal."+(d?" (Technischer Grund: "+d+")":""))}
 }
+
+/* Auswertung (nur für Admin-Konten) */
+let rows=[];
+function showEval(v){$("main").style.display=v?"none":"";$("#prog").style.visibility=v?"hidden":"";$("#ev").style.display=v?"block":"none";window.scrollTo({top:0});if(v)loadEval()}
+$("#evalBtn").addEventListener("click",()=>showEval(true));
+$("#backBtn").addEventListener("click",()=>showEval(false));
+$("#reBtn").addEventListener("click",()=>loadEval());
+async function loadEval(){
+  $("#evInfo").textContent="Wird geladen …";
+  const {data,error}=await sb.from("boegen").select("name,runde,created_at,antworten").order("created_at");
+  if(error){$("#evInfo").textContent="Die Antworten konnten nicht geladen werden ("+(error.message||error.code)+").";return}
+  rows=(data||[]).map(r=>({...r.antworten,name:r.name,runde:r.runde,gesendet:r.created_at}));
+  renderEval();
+}
+const fmt=n=>n.toFixed(1).replace(".",",");
+function renderEval(){
+  const n=rows.length;
+  if(!n){$("#evInfo").textContent="Noch keine Bögen eingegangen.";$("#evBody").innerHTML="";return}
+  const games=new Map();
+  rows.forEach((b,k)=>{const key=b.runde?(b.runde.toLowerCase().trim()+"|"+b.datum):"solo-"+k;if(!games.has(key))games.set(key,b)});
+  const g=[...games.values()],won=g.filter(b=>b.ergebnis==="gewonnen").length,fl=g.map(b=>b.fluege).filter(x=>x>0);
+  $("#evInfo").textContent=n+(n===1?" Bogen":" Bögen")+" aus "+g.length+(g.length===1?" Partie":" Partien")+". Partien zählen über Teamname und Datum.";
+  let h=`<div class="sum"><div><b>${g.length}</b><span>Partien</span></div><div><b>${won} / ${g.filter(b=>b.ergebnis).length}</b><span>gewonnen</span></div><div><b>${fl.length?fmt(fl.reduce((x,y)=>x+y,0)/fl.length):"–"}</b><span>Flüge im Schnitt</span></div><div><b>${n}</b><span>Bögen</span></div></div>`;
+  for(const sec of [S0,S1,S2]){
+    h+=`<div class="blk"><h3>${esc(sec)}</h3>`;
+    for(const s of steps.filter(x=>x.s===sec)){
+      const q=typeof s.q==="function"?s.q({}):s.q;
+      const vals=rows.map(b=>b[s.id]).filter(has);
+      if(s.t==="rate"){const av=vals.length?vals.reduce((x,y)=>x+y,0)/vals.length:0;h+=`<div class="row"><span>${esc(q)}<small>${vals.length} Antworten</small></span><div class="bar"><i style="width:${av/5*100}%"></i></div><b>${vals.length?fmt(av):"–"}</b></div>`}
+      else if(s.t==="text"||s.t==="line"&&s.id!=="runde"){const ans=rows.filter(b=>has(b[s.id]));if(ans.length)h+=`<p class="oq">${esc(q)}</p>`+ans.map(b=>`<p class="oa"><em>${esc(b.name||"?")}${b.wichtel?" ("+esc(b.wichtel)+")":""}:</em> ${esc(b[s.id])}</p>`).join("")}
+      else{const c={};vals.flat().forEach(v=>c[v]=(c[v]||0)+1);h+=`<div class="dist"><b>${esc(q)}</b><br>${Object.entries(c).sort((x,y)=>y[1]-x[1]).map(([k,v])=>esc(k)+(s.u?" "+esc(s.u):"")+" ("+v+"×)").join(" · ")||"–"}</div>`}
+    }
+    h+="</div>";
+  }
+  const byW={};rows.filter(b=>b.wichtel).forEach(b=>(byW[b.wichtel]=byW[b.wichtel]||[]).push(b));
+  if(Object.keys(byW).length){
+    h+=`<div class="blk"><h3>Nach Wichtel</h3>`+Object.entries(byW).map(([w,bs])=>{const c={};bs.forEach(b=>b.staerke&&(c[b.staerke]=(c[b.staerke]||0)+1));const ws=bs.map(b=>b.w_wichtig).filter(has);return `<div class="dist"><b>${esc(w)}</b> · ${bs.length}× gespielt${ws.length?" · hilft dem Team: "+fmt(ws.reduce((x,y)=>x+y,0)/ws.length):""}<br>${Object.entries(c).map(([k,v])=>esc(k)+": "+v).join(" · ")||"–"}</div>`}).join("")+`</div>`;
+  }
+  $("#evBody").innerHTML=h;
+}
+$("#csvBtn").addEventListener("click",()=>{
+  const cols=["gesendet","name","runde",...steps.filter(s=>isQ(s)&&s.id!=="runde").map(s=>s.id)];
+  const q=v=>'"'+String(Array.isArray(v)?v.join(", "):v??"").replace(/"/g,'""')+'"';
+  const csv="﻿"+[cols.join(";"),...rows.map(b=>cols.map(c=>q(b[c])).join(";"))].join("\r\n");
+  const u=URL.createObjectURL(new Blob([csv],{type:"text/csv;charset=utf-8"}));
+  const l=document.createElement("a");l.href=u;l.download="weihnachtswichtel-boegen-"+today()+".csv";document.body.appendChild(l);l.click();l.remove();setTimeout(()=>URL.revokeObjectURL(u),2000);
+});
 
 /* Schnee */
 {
@@ -326,10 +423,23 @@ async function send(){
   btn.addEventListener("click",()=>{on=!on;try{localStorage.setItem("ww-snow",on?"1":"0")}catch(e){}apply()});
 }
 
+/* Kartenhöhe: einmal an der größten Frage ausrichten, damit die Knöpfe nicht springen */
+function fitCard(){
+  const c=$("#card"),keep=c.innerHTML,keepFix=c.classList.contains("fix"),saveA=st.a;
+  c.classList.remove("fix");c.style.visibility="hidden";
+  let max=0;st.a={...saveA,name:saveA.name||"Wichtel"};
+  for(const s of steps.filter(x=>isQ(x)||x.t==="send")){c.innerHTML=body(s);max=Math.max(max,c.offsetHeight)}
+  st.a=saveA;c.innerHTML=keep;c.classList.toggle("fix",keepFix);c.style.visibility="";
+  document.documentElement.style.setProperty("--ch",Math.ceil(max)+"px");
+}
+let fw=0;new ResizeObserver(()=>{const w=$("main").clientWidth;if(w!==fw){fw=w;fitCard();render(false)}}).observe($("main"));
+document.fonts&&document.fonts.ready.then(()=>{fitCard()});
+
 if(steps[st.i]?.t==="done"&&!st.sent)st.i=0;
+if(steps[st.i]&&isQ(steps[st.i])&&!vis(steps[st.i]))st.i=0;
 if(sb){
-  sb.auth.getSession().then(({data})=>{setSession(data.session);if(!session)st.i=0;render(false)}).catch(()=>{st.i=0;render(false)});
-  sb.auth.onAuthStateChange((ev,s)=>{const had=!!session;setSession(s);if(had!==!!s&&steps[st.i].t==="start")render(false)});
+  sb.auth.getSession().then(({data})=>{setSession(data.session);if(!session)st.i=0;render(false);checkAdmin()}).catch(()=>{st.i=0;render(false)});
+  sb.auth.onAuthStateChange((ev,s)=>{const had=!!session;setSession(s);if(had!==!!s){if(steps[st.i].t==="start")render(false);checkAdmin()}});
 }else render(false);
 }
 </script>

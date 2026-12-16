@@ -15,7 +15,7 @@ Digitaler Fragebogen für Spieltester:innen. Die Seite läuft auf GitHub Pages, 
 2. **SQL Editor** öffnen, den Inhalt von `supabase.sql` einfügen und ausführen.
 3. **Authentication → Sign In / Providers → Email:** „Confirm email“ ausschalten.
    Sonst muss jede Person erst eine Bestätigungsmail anklicken, und der eingebaute Mailversand von Supabase schafft nur wenige Mails pro Stunde.
-4. **Project Settings → API Keys:** die Projekt-URL und den **Publishable Key** (`sb_publishable_…`) kopieren.
+4. Oben im Projekt auf **Connect** klicken (oder **Project Settings → Data API**): dort stehen die Projekt-URL (ohne `/rest/v1`) und der **Publishable Key** (`sb_publishable_…`).
    Alternativ geht auch der ältere **anon key**. Niemals den Secret- oder service_role-Key in die Website schreiben.
 
 ### 2. Website anpassen
@@ -39,6 +39,17 @@ const SUPABASE_KEY="DEIN_PUBLISHABLE_KEY";
 Selbst ein Konto anlegen, einen Bogen ausfüllen und in Supabase im **Table Editor → boegen** nachsehen, ob er angekommen ist.
 
 ## Auswerten
+
+### In der Website (empfohlen)
+
+1. Auf der Website ein eigenes Konto anlegen.
+2. In Supabase im **SQL Editor** ausführen (E-Mail anpassen):
+   ```sql
+   insert into public.admins (user_id) select id from auth.users where email = 'deine@email.de';
+   ```
+3. Website neu laden und anmelden: Oben erscheint der Button **Auswertung** mit Durchschnittswerten, Partien, Wichteln, Freitext-Antworten und **CSV herunterladen**.
+
+### Im Supabase-Dashboard
 
 Im **SQL Editor**:
 
