@@ -310,7 +310,7 @@ async function send(){
     const {error}=await sb.from("boegen").insert({name:name||null,runde:runde||null,antworten});
     if(error)throw error;
     st.i=steps.length-1;st.sent=true;save();render(true);
-  }catch(e){fail("Das hat nicht geklappt. Deine Antworten sind noch da – versuch es gleich nochmal.")}
+  }catch(e){console.error("Supabase-Fehler",e);const d=[e&&e.code,e&&e.message].filter(Boolean).join(": ");fail("Das hat nicht geklappt. Deine Antworten sind noch da – versuch es gleich nochmal."+(d?" (Technischer Grund: "+d+")":""))}
 }
 
 /* Schnee */
